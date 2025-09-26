@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{subcaption}
+
+% No paragraph indentation
+\setlength{\parindent}{0pt}
+
+% Custom numbering for subsections
+\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\alph{subsubsection}}
+
+\title{6.S983: Problem Set 1 -- Solutions}
+\author{Manuel Quintero}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+Code availability: All code to reproduce the values in the tables and figures presented in this document is available at: \href{https://example.com}{Python Code Repository}
+
+\section{Metrics of Classification Model Performance}
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l|c|c}
+\hline
+& Actual Positive & Actual Negative \\
+\hline
+Predicted Positive & $2$ & $2$ \\
+Predicted Negative & $2$ & $4$ \\
+\end{tabular}
+\end{table}
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|c|c}
+    \hline
+    & Actual Positive & Actual Negative \\
+    \hline
+    Predicted Positive & $4$ & $3$ \\
+    Predicted Negative & $0$ & $3$ \\
+    \end{tabular}
+    \end{table}
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|c|c}
+    \hline
+    & $0.5$ Threshold & $0.3$ Threshold \\
+    \hline
+    Accuracy  & $0.6$ & $0.7$ \\
+    Sensitivity & $0.5$ & $1$ \\
+    Specificity & $0.667$ & $0.5$ \\
+    PPV & $0.5$ & $0.571$ \\
+    NPV & $0.667$ & $1$ \\
+    \end{tabular}
+\end{table}
+
+\subsection{}
+
+\textbf{Solution:}
+
+    For the confusion matrices for all Thresholds look at the python code provided in the link on top; the variable \textit{confusion\_matrices} contains all the confusion matrices for thresholds from $0$ to $1$ with a step of $0.1$.
+
+\begin{figure}[H]
+    \centering
+    \caption{AUROC Curve}
+    \includegraphics[width=0.5\textwidth]{Figures/Fig1d.png}
+    \label{fig:2b}
+\end{figure}
+
+
+\subsection{}
+
+\textbf{Solution:}
+For a Threshold of $0.4$:
+\begin{enumerate}
+    \item Specificity = $0.667$
+    \item PPV = $0.6$
+    \item NPV = $0.8$
+\end{enumerate}
+
+
+\section{AUROC}
+
+\subsection{}
+\textbf{Solution:}
+
+AUROC $ = \frac{5}{6} \approx 0.833$
+
+\subsection{}
+\textbf{Solution:}
+
+\begin{figure}[H]
+    \centering
+    \caption{Specificity vs Threshold}
+    \includegraphics[width=0.5\textwidth]{Figures/2b.png}
+    \label{fig:Fig1d}
+\end{figure}
+
+\section{AUPRC}
+
+\subsection{}
+\textbf{Solution:}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|c|c|c|c|c}
+    \hline
+    & Accuracy & Sensitivity & Specificity & PPV & NPV \\
+    \hline
+    $0.5$ Threshold & $0.5$ & $0.333$ & $0.667$ & $0.5$ & $0.5$ \\
+    \hline
+    \end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{AUROC}: Thinking about method 1, since we only have one threshold, we can see that the predicted model output probabilities are higher overall for the positive class. For instance, $0.45$ is higher than $0.35$ and $0.3$, as are $0.4$ and $0.55$. So immediately we can see there are already 6 cases, and indeed this is the maximum number of cases. Now, quite efficiently using method 1 for computing AUROC, one can obtain that it is equal to $\frac{2}{3}$.
+    \item \textbf{AUPRC}: Seeing the dataset, at a threshold of $0.5$ we have a precision of $0.5$ and a recall of $0.333$. As we increase the threshold above $0.55$, the sensitivity will go to $0$ and the PPV too. So we have the point $(0,0)$ and $(0.333, 0.5)$. As the threshold crosses $0.6$, we get that everything is classified in the negative class. 
+    As it decreases, from $0.5$ to $0.4$ it will correctly classify two more positive cases, so TP increases for both PPV and sensitivity since FN remains the same. As it decreases more below $0.3$, everything will be classified on the positive class, so TP remains at $1/2$ and sensitivity is equal to $1$. 
+    Now, if we lower the threshold below $0.45$ but above $0.4$, we get a precision of $0.667$ and a recall of $0.667$. If we lower the threshold right below $0.4$, we get a precision of $0.75$ and a recall of $1$. Finally, then below $0.3$, we get a precision of $0.5$ and a recall of $1$. Plotting these points, we can see that the area under the curve is equal to $\frac{2}{3}$. So we have the points: 
+    $(0,0)$, $(0.333, 0.5)$, $(0.667, 0.667)$, $(1, 0.75)$, $(1,0.5)$. That is, AUPRC increases and then decreases.
+\end{itemize}
+
+\subsection{}
+\textbf{Solution:}
+
+\begin{figure}[H]
+    \centering
+    \caption{ROC Curve}
+    \includegraphics[width=0.5\textwidth]{Figures/3b.png}
+    \label{fig:3b}
+\end{figure}
+
+The reason is that the chosen threshold don't align with the predicted model probabiltiies which all lie in between $0.3$ - $0.6$. The thresholds are either extreme thresholds or the one in between is not optimal to distinguish between the two classes, the optimal threshold is around $0.4$. Here is a full discussion on the confusion matrices for each threshold:
+\begin{itemize}
+    \item For Threshold of $0$, we have that all true labels will be classified in class $1$. Now, since TP = $3$, FN = $0$, and FP = $3$, TN = $0$. The TPR will be $1$ and the FPR will be also $1$. 
+    \item For a Threshold of $1$, all labels will be classified in the negative class, so TP = $0$, FN = $3$, FP = $0$, TN = $3$. The TPR will be $0$ and the FPR will be also $0$. 
+    \item For a Threshold of $0.5$, we have that TP = $1$, FN = $2$, FP = $1$, TN = $2$. The TPR will be $\frac{1}{3}$ and the FPR will be $\frac{1}{3}$. 
+\end{itemize}
+
+\subsection{}
+\textbf{Solution:}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/3c_1.png}
+        \caption{Undefined value set to 1}
+        \label{fig:3c-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/3c_2.png}
+        \caption{Area under the curve for undefined value set to 1}
+        \label{fig:3c-b}
+    \end{subfigure}
+
+    \vspace{0.3cm}
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/3c_3.png}
+        \caption{Undefined value set to 0}
+        \label{fig:3c-c}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/3c_4.png}
+        \caption{Area under the curve for undefined value set to 0}
+        \label{fig:3c-d}
+    \end{subfigure}
+
+    \caption{Precision-Recall Curves with Different Handling of Undefined Values}
+    \label{fig:3c}
+\end{figure}
+
+AUPRC (trapezoid) with undefined set to $1$ is equal to $ 0.5833$ \\
+AUPRC (trapezoid) with undefined set to $0$ is equal to $ 0.4167$\\
+
+Assumption: Precision is equal to $\frac{TP}{TP + FP}$ and if TP = $0$ and FP = $0$, then both the numerator and denominator are $0$. In principle this is undefined and can take either $0$ or $1$. Apparently, the convention is to take it as $1$. But I don't agree entirely with it. So I presented both of them. Personally, I am more inclined to set this particular undefined value to $0$. If we have no positive predictions, then the model provides nothing and should be zero. I saw the convention is usually set to $1$ given the conventional shape of the curvature and the idea that we can't say the model is imprecise to acknowledge the failure and shouldn't boost your precision just because it looks nice. \\
+
+If we measure accuracy or AUROC at a specific threshold, predictive performance can look good if the classifier classifies correctly.
+AUROC cares about class imbalances, but since this dataset is balanced, my guess would be that AUPRC is bad because the two classes are clustered together and overlap on the predicted model; they overlap substantially.
+
+
+\section{Impact of Class Imbalance}
+% Reset subsection counter back to alphabetic
+\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|c|c}
+    \hline
+    & $0.5$ Threshold & $0.75$ Threshold \\
+    \hline
+    Accuracy  & $0.900$ & $0.500$ \\
+    Sensitivity & $1.000$ & $0.375$ \\
+    Specificity & $0.500$ & $1.000$ \\
+    PPV & $0.889$ & $1.000$ \\
+    NPV & $1.000$ & $0.286$ \\
+    \end{tabular}
+\end{table}
+
+
+Class imbalance and comparison of the results: 
+We can see how the results are completely affected by class imbalance, some metrics are very sensitive to it, and we can obtain very high values for some metrics, but very low values for others. For instance, a threshold of $0.75$ gives a value of $1$ for PPV and specificity due to the fact that the negative class has predicted values lower than the threshold and thus there are no false positives. However, this comes at a cost of reducing sensitivity and NPV, since there are many false negatives the denominator is large. 
+
+For a threshold of $0.5$, there is a sensitivity of 1 and a NPV of 1, meaning that all positives are detected and that there are not false negatives. PPV is high due to the fact that the class is imbalanced towards the positive class and there is only one false positive. Accuracy is also high driven mostly by the class imbalance towards the positive class too. 
+
+The same imbalance produces a specificity of $0.5$ since there are only two members in the negative class and one is a true negative and the other a false positive.
+
+we have a good balance between sensitivity and specificity, and PPV and NPV due to the fact that most model prediction for true labels are above $0.6$, which is the largest predicted probability for the negative class. The two classes are well separated. Accuracy is high since it is dominated by the many positive cases.
+
+
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{figure}[H]
+    \centering
+    \caption{ROC Curve}
+    \includegraphics[width=0.5\textwidth]{Figures/4b.png}
+    \label{fig:4b}
+\end{figure}
+
+The trapezoid rule gives AUROC = $0.844$.
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{figure}[H]
+    \centering
+    \caption{Precision-Recall Curve}
+    \includegraphics[width=0.5\textwidth]{Figures/4c.png}
+    \label{fig:4c}
+\end{figure}
+    AUPRC (upper envelope)$ = 0.965$  \\
+
+    Assumptions: undefined values set to $1$ by convention and when we have two values with same Recall, we take the one with the highest precision -- upper envelope.\\
+
+    positives dominate (8/10), so recall and precision stay high across thresholds. AUROC, being symmetric between classes, is penalized more by the fact that negatives are not well separated.
+
+    Which one is more appropriate is goal-dependent:
+    \begin{itemize}
+        \item If the goal is ranking across both classes, AUROC is more stable.
+        \item If the goal is finding positives efficiently (as in many medical or anomaly detection tasks), AUPRC is more relevant, but must be interpreted relative to the baseline $(0.8)$.
+    \end{itemize}
+
+
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|c|c|c|c}
+    \hline
+    Threshold & $0.0$  & $0.5$  & $0.75$  & $1.0$  \\
+    \hline
+    F1 Score & $0.889$ & $0.941$ & $0.545$ & $-$ \\
+    \end{tabular}
+\end{table}     
+
+F1 metric is a metric that balances PPV and recall, it penalizes large differences between them. F1 doesn't include true negatives, so it is not affected by the large number of positive labels. If we compare it to Accuracy that includes both TP and TN and it this particular case it can be high due to the positive class domination imbalance, but F1 is not affected by this. 
+
+F1 provides a threshold-specific view of the balance between false positives and false negatives.
+
+
+Which one is more appropriate is goal-dependent:
+\begin{itemize}
+    \item For rank predictions across all thresholds, AUROC/AUPRC are better.
+    \item To select one threshold, F1 is more relevant because it reflects the trade-off between PPV and recall.
+\end{itemize}
+
+
+\section{Class Imbalance: Part 2}
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|c|c|c|c}
+    \hline
+    Threshold & $0.11$  & $0.795$  & $0.81$  & $0.95$  \\
+    \hline
+    Accuracy & $0.200$ & $0.800$ & $0.733$ & $0.867$ \\
+    \end{tabular}
+\end{table}     
+
+Based on accuracy alone, one might think that for high levels of the treshold the model is good at predicting the true labels, but this is misleading becuase the model is just assigning everything to the negative class as the threshold increases, and thus the false positive decreases and since there is only one FN (which happens right after crossing $0.80$) accuracy is high for high values of the threshold.
+
+ 
+\subsection{}
+
+\textbf{Solution:}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|c|c|c|c}
+    \hline
+    Threshold & $0.11$  & $0.795$  & $0.81$  & $0.95$  \\
+    \hline
+    Sensitivity & $1$ & $1$ & $0$ & $0$ \\
+    Specificity & $0.143$ & $0.786$ & $0.786$ & $0.923$ \\
+    \end{tabular}
+\end{table}    
+
+The model seems to be good at predicting the positive class, since sensitivity is $1$ pretty much all thresholds below $0.8$, but clearly, this is misleading, since there is only one true positive and no false negatives; clearly, the extreme imbalance is driving high sensitivity values for such thresholds. \\
+
+There is a clear trade-off between sensitivity and specificity, as the threshold increases, sensitivity decreases and specificity increases. Specificity is low since there are many false positives, but as the threshold increases, the number of false positives decreases and true negatives increases, thus specificity increases.
+
+\subsection{}
+
+\textbf{Solution:}
+
+\begin{figure}[H]
+    \centering
+    \caption{ROC Curve}
+    \includegraphics[width=0.5\textwidth]{Figures/5c.png}
+    \label{fig:5c}
+\end{figure}
+
+The trapezoid rule taking the upper envelope, that is the max precision value for each recall, gives AUROC = $0.714$. \\
+
+The result follows the same explanation as above as we are just changing FPR for $1 -$ Specificity. On the validity, the apparent success of the model is driven by the large imbalance towards a negative class, so that any threshold that gets the only positive case right will have high sensitivity and thus a high AUROC. I woudln't use it to evaluate the model given the large imbalance, I think F1 and AUPRC are better suited.
+
+\subsection{}
+
+\textbf{Solution:}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|c|c|c|c}
+    \hline
+    Threshold & $0.11$  & $0.795$  & $0.81$  & $0.95$  \\
+    \hline
+    PPV & $0.077$ & $0.25$ & $0$ & $0$ \\
+    NPV & $1$ & $1$ & $0.917$ & $0.929$ \\
+    \end{tabular}
+\end{table}    
+
+\begin{figure}[H]
+    \centering
+    \caption{Precision-Recall Curve}
+    \includegraphics[width=0.5\textwidth]{Figures/5d.png}
+    \label{fig:5d}
+\end{figure}
+
+\subsection{}
+
+\textbf{Solution:}
+
+We first compute the AUPRC using the trapezoid rule and taking the upper envelope, that is the max precision value for each recall, gives AUPRC = $0.125$. \\
+
+F1 is only defined for thresholds equal to $0.11$ and $0.795$ with F1 values of $0.143$ and $0.4$ respectively. \\
+
+F1 helps us identify a single threshold that balances precision and recall; in this case, it is $0.795$. AUPRC of $0.125$ shows that it was substantially affected by the class imbalance and the almost impossible ability to recover the positive class. As we discussed before, AUROC is misleading here because it is inflated by the class imbalance and the single positive case.
+
+
+
+\section{Linear Regression}
+\section{Logistic Regression}
+\textbf{For answers to question 6 and 7 look at the ProblemSet1.pdf provided below this document.}
+
+\end{document}
