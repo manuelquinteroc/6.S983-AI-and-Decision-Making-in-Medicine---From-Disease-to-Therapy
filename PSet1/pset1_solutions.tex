@@ -26,7 +26,9 @@
 
 \maketitle
 
-Code availability: All code to reproduce the values in the tables and figures presented in this document is available at: \href{https://github.com/manuelquinteroc/6.S983-AI-and-Decision-Making-in-Medicine---From-Disease-to-Therapy/blob/main/Code/PSet1.ipynb}{Python Code Repository}
+Code availability: All code to reproduce the values in the tables and figures presented in this document is available at: \href{https://github.com/manuelquinteroc/6.S983-AI-and-Decision-Making-in-Medicine---From-Disease-to-Therapy/blob/main/Code/PSet1.ipynb}{Python Code Repository} 
+
+Note: All values were computed either by hand or in Python without using predefined functions or packages (other than NumPy and Matplotlib).
 
 \section{Metrics of Classification Model Performance}
 
@@ -82,7 +84,26 @@ Predicted Negative & $2$ & $4$ \\
 
 \textbf{Solution:}
 
-    For the confusion matrices for all Thresholds look at the python code provided in the link on top; the variable \textit{confusion\_matrices} contains all the confusion matrices for thresholds from $0$ to $1$ with a step of $0.1$.
+    For the confusion matrices for all thresholds, look at the Python code provided in the link above. The variable \textit{confusion\_matrices} contains all the confusion matrices for thresholds from $0$ to $1$ with a step of $0.1$:
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+    \hline
+    T & TP & FP & FN & TN \\
+    \hline
+    $0.1$ & $4$ & $6$ & $0$ & $0$ \\
+    $0.2$ & $4$ & $5$ & $0$ & $1$ \\
+    $0.3$ & $4$ & $3$ & $0$ & $3$ \\
+    $0.4$ & $3$ & $2$ & $1$ & $4$ \\
+    $0.5$ & $2$ & $2$ & $2$ & $4$ \\
+    $0.6$ & $2$ & $2$ & $2$ & $4$ \\
+    $0.7$ & $1$ & $1$ & $3$ & $5$ \\
+    $0.8$ & $1$ & $0$ & $3$ & $6$ \\
+    $0.9$ & $1$ & $0$ & $3$ & $6$ \\
+    \hline
+    \end{tabular}
+\end{table}
 
 \begin{figure}[H]
     \centering
